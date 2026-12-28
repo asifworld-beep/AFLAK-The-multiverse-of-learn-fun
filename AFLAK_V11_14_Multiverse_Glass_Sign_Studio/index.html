@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050713">
+<title>AFLĀK — The Multiverse of Becoming · V11.14</title>
+<meta name="description" content="AFLĀK is a personal universe for goals, reading, learning, creativity and building." />
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/voice-conversation.css">
+<link rel="stylesheet" href="assets/css/glass-system.css?v=11.14.0">
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas><div class="vignette"></div><div id="cosmicEventLayer" aria-hidden="true"></div>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark"></div><div><div class="brand-name">AFLĀK</div><div class="brand-sub"><span>أفلاك</span><span> · </span><span>THE MULTIVERSE OF BECOMING</span></div></div></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-view="home">Orbit</button><button data-view="self">Evolution</button><button data-view="missions">Missions</button><button data-view="reading">Reading</button><button data-view="library">Library</button><button data-view="family">Family</button><button data-view="ideas">Academy</button>
+  </nav>
+  <div class="top-right"><div class="clock"><strong id="clockTime">--:--:--</strong><small id="clockDate">LOCAL TIME</small></div><button class="icon-btn language-command-btn" id="languageBtn" title="Language and accessibility settings" aria-label="Language and accessibility settings">文A</button><button class="icon-btn sign-command-btn" id="signStudioBtn" title="Sign Studio and communication" aria-label="Open Sign Studio"></button><button class="icon-btn" id="notifyBtn" title="Enable reminders" aria-label="Enable reminders"><i class="dot"></i></button></div>
+</header>
+<main class="main">
+  <section class="world" aria-label="Your living universe">
+    <div class="world-copy"><div class="eyebrow"><span>أفلاک</span> · THE MULTIVERSE OF BECOMING</div><h1>One life.<br>Infinite <span>possibilities.</span></h1><p>Your year. Your growth. Your next becoming.</p></div>
+    <div class="world-core"><div class="core-label"><b>AFLĀK · YOUR ORIGIN</b><small id="worldProgressLabel">أفلاك · INFINITE REALMS</small></div></div>
+    <div class="world-footer"><div class="world-stats"><div class="stat-pill"><small>MISSIONS ALIVE</small><b id="worldMissionCount">01</b></div><div class="stat-pill"><small>LIGHT CREATED</small><b id="worldLight">0 </b></div><div class="stat-pill"><small>STREAK</small><b id="worldStreak">0 DAYS</b></div></div><div class="world-note">Small returns.<br>Lasting change.</div></div>
+  </section>
+  <section class="right-shell">
+    <section class="view home-view active" id="view-home">
+      <div class="view-heading"><div><div class="eyebrow">WELCOME BACK, EXPLORER</div><h2>Your next chapter.</h2><p id="todayLine">One step today is enough.</p></div><div class="date-chip" id="todayChip">TODAY · —</div></div>
+      <div class="home-grid">
+        <article class="glass-card reading-card">
+          <div><div class="card-kicker">YOUR FEATURED JOURNEY · 01</div><h3>The Living<br>Reading Journey</h3><p id="readingSummary">A page a day adds up.</p>
+            <div class="reading-progress"><div class="progress-caption"><span id="booksCount">0 OF 12 BOOKS</span><span id="bookPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="bookProgressFill"></div></div></div>
+            <div class="card-actions"><button class="primary-btn" id="startReadingBtn">Start reading</button><button class="secondary-btn" id="openReadingBtn">Open book</button></div>
+          </div><div class="book-orbit"><div class="book-glyph"></div></div>
+        </article>
+        <article class="glass-card companion-card"><div><div class="companion-top"><div class="card-kicker">YOUR COMPANION</div><div class="companion-avatar" aria-hidden="true"></div></div><h3 id="companionTitle">A little progress?</h3><p id="companionMessage">One clear next step.</p></div><button class="quiet-btn" id="companionAction">Next step</button></article>
+        <article class="glass-card idea-card"><div><div class="card-kicker">A THOUGHT TO EXPLORE</div><div class="idea-text" id="homeIdea">What could you learn in 15 minutes that might change the next 15 years?</div></div><div class="idea-bottom"><small>THE IDEA NEBULA</small><button class="quiet-btn" id="openIdeasBtn">Explore</button></div></article>
+      </div>
+    </section>
+    <section class="view self-view" id="view-self">
+      <div class="view-heading"><div><div class="eyebrow">ذات · THE SELF, IN EVOLUTION</div><h2>Your evolution.</h2><p>Your next version, shaped by today.</p></div><div class="date-chip">NOW → NEXT</div></div>
+      <div class="self-intro"><div class="self-orb"><small>SELF</small></div><div><div class="card-kicker">THE FUTURE IS PRACTISED, NOT PREDICTED</div><h3 id="selfHeadline">Your next form is taking shape.</h3><p id="selfNarrative">Choose honest ratings for today and the qualities you want to strengthen. Your future profile will evolve as you do.</p></div></div>
+      <div class="self-columns"><article class="self-panel"><div class="self-panel-head"><span> CURRENT SELF</span><small>WHO I AM TODAY</small></div><div id="currentTraits"></div></article><article class="self-panel future-panel"><div class="self-panel-head"><span> FUTURE SELF</span><small>WHO I AM BECOMING</small></div><div id="futureTraits"></div></article></div>
+      <div class="self-foot"><div><b> Your becoming statement</b><p id="becomingStatement">I am becoming someone who keeps promises to himself.</p></div><button class="secondary-btn" id="editBecoming"> Shape my vision</button></div>
+    </section>
+    <section class="view missions-view" id="view-missions">
+      <div class="view-heading"><div><div class="eyebrow">YOUR PERSONAL CONSTELLATION</div><h2>Mission Control</h2><p id="missionOwnerDescription">Yearly goals, broken into doable steps.</p></div><div class="mission-heading-actions"><span class="date-chip" id="missionOwnerTag">YOUR GOALS</span><button class="primary-btn" id="addMissionBtn">＋ New goal</button></div></div>
+      <div class="mission-switcher" role="tablist" aria-label="Planning views">
+        <button class="active" type="button" data-mission-panel="resolutions" role="tab" aria-selected="true"> Resolutions</button>
+        <button type="button" data-mission-panel="calendar" role="tab" aria-selected="false">◷ Calendar</button>
+      </div>
+      <div id="missionResolutionsPanel" data-mission-content="resolutions">
+        <article class="resolution-northstar" aria-label="Yearly resolution overview">
+          <div class="northstar-copy"><div class="card-kicker">YOUR YEAR · YOUR NORTH STAR</div><h3>Make this year mean something.</h3><p id="yearlyResolutionSummary">Choose what matters this year.</p><small>YEAR → QUARTER → MONTH → WEEK → TODAY</small></div>
+          <div class="northstar-progress-wrap"><div class="northstar-progress-top"><span>YEARLY PROGRESS</span><b id="yearlyResolutionPercent">0%</b></div><div class="northstar-progress"><i id="yearlyResolutionFill"></i></div><button class="secondary-btn" id="addYearlyResolutionBtn">＋ Yearly goal</button></div>
+        </article>
+        <div class="toolbar"><div class="filter-row" id="missionFilters"><button class="active" data-filter="all">All</button><button data-filter="daily">Daily</button><button data-filter="weekly">Weekly</button><button data-filter="monthly">Monthly</button><button data-filter="quarterly">Quarterly</button><button data-filter="yearly">Yearly</button></div><div class="date-chip" id="missionCountChip">— MISSIONS</div></div>
+        <div class="mission-list" id="missionList"></div>
+        <div class="review-strip"><span id="reviewText">Review the direction. Keep the next step small.</span><button class="quiet-btn" id="reviewBtn">Review</button></div>
+      </div>
+      <section class="mission-calendar-panel" id="missionCalendarPanel" data-mission-content="calendar" hidden>
+        <div class="calendar-heading">
+          <div><div class="card-kicker">YOUR TIME · YOUR CONSTELLATION</div><h3>Your time, in view.</h3><p>Study · Work · Projects · Personal</p></div>
+          <button class="primary-btn" id="addCalendarEventBtn">＋ Add event</button>
+        </div>
+        <div class="calendar-toolbar">
+          <div class="calendar-month-nav"><button type="button" id="calendarPrevBtn" aria-label="Previous month">‹</button><h4 id="calendarMonthLabel">—</h4><button type="button" id="calendarNextBtn" aria-label="Next month">›</button><button type="button" class="quiet-btn" id="calendarTodayBtn">Today</button></div>
+          <div class="calendar-legend"><span class="study">Study</span><span class="work">Work</span><span class="project">Project</span><span class="personal">Personal</span></div>
+        </div>
+        <div class="calendar-layout">
+          <div class="calendar-grid-wrap"><div class="calendar-weekdays" id="calendarWeekdays"></div><div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Monthly calendar"></div></div>
+          <aside class="calendar-agenda"><div class="agenda-heading"><div><small>SELECTED DAY</small><h4 id="calendarSelectedLabel">Today</h4></div><span class="agenda-spark"></span></div><div id="calendarAgenda" class="calendar-agenda-list"></div><div class="calendar-year-summary" id="calendarYearSummary">Your year, one intentional day at a time.</div></aside>
+        </div>
+        <div class="calendar-footnote">Mission deadlines also appear here. Your plan stays on this device and is included in your AFLĀK backup.</div>
+      </section>
+    </section>
+    <section class="view reading-view" id="view-reading">
+      <div class="view-heading"><div><div class="eyebrow">A JOURNEY OF SMALL PAGES</div><h2>Reading sanctuary</h2><p>Read a little. Remember something. Let it change you.</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="secondary-btn" id="openLibraryFromReading"> Library</button><button class="secondary-btn" id="addBookBtn">＋ Add book</button></div></div>
+      <div class="reading-layout">
+        <div class="reading-book"><div class="book-cover"></div><div class="book-details"><input id="bookTitle" aria-label="Current book title" value="Your next book" maxlength="90"><small>CURRENTLY EXPLORING</small><div class="reading-stats"><span id="pagesStat">0 / 240 pages</span><span id="minutesStat">0 min read</span></div><div class="book-progress"><div class="progress-track"><div class="progress-fill" id="pagesProgressFill"></div></div></div></div></div>
+        <div class="session-panel"><div class="session-ring" id="sessionRing" style="--session-progress:0%"><div><div class="session-time" id="sessionTime">10:00</div><div class="session-label" id="sessionLabel">READY WHEN YOU ARE</div></div></div><div class="session-controls"><button class="primary-btn" id="sessionStart">Start reading</button><button class="secondary-btn" id="sessionPause" hidden>Pause</button><button class="secondary-btn" id="sessionFinish" hidden>Finish session</button></div></div>
+        <div class="reading-foot"><span id="readingNudge">A few pages are enough to begin.</span><div style="display:flex;gap:6px;align-items:center"><button class="secondary-btn" id="discoverBookBtn">Discover a book</button><button class="quiet-btn" id="finishBookBtn">Finish this book </button></div></div>
+      </div>
+    </section>
+    <section class="view library-view" id="view-library">
+      <div class="view-heading"><div><div class="eyebrow">مكتبة · THE INFINITE LIBRARY</div><h2>Every shelf. Every possibility.</h2><p>Browse by curiosity, search a title, or discover where to read, borrow or buy it.</p></div><div class="date-chip"> WORLDWIDE CATALOGUE</div></div>
+      <div class="library-tools">
+        <div class="library-search"><span>⌕</span><input id="librarySearch" type="search" placeholder="Search any book, author, ISBN or idea…" autocomplete="off"><button class="primary-btn" id="librarySearchBtn">Search ↗</button></div>
+        <div class="library-category-rail" id="libraryCategories" aria-label="Browse book categories">
+          <button class="active" data-lib-cat="all"> For you</button><button data-lib-cat="self"> Self-growth</button><button data-lib-cat="fiction"> Fiction</button><button data-lib-cat="business"> Business</button><button data-lib-cat="psychology"> Psychology</button><button data-lib-cat="science"> Science</button><button data-lib-cat="technology"> Technology</button><button data-lib-cat="history"> History</button><button data-lib-cat="philosophy"> Philosophy</button><button data-lib-cat="biography"> Biography</button><button data-lib-cat="fantasy"> Fantasy</button><button data-lib-cat="mystery"> Mystery</button><button data-lib-cat="romance"> Romance</button><button data-lib-cat="spirituality"> Spirituality</button><button data-lib-cat="health"> Health</button><button data-lib-cat="education"> Education</button><button data-lib-cat="poetry"> Poetry</button><button data-lib-cat="children"> Children</button><button data-lib-cat="travel"> Travel</button><button data-lib-cat="comics"> Comics</button><button data-lib-cat="languages"> Languages</button><button data-lib-cat="entrepreneurship"> Entrepreneurship</button><button data-lib-cat="finance"> Finance</button><button data-lib-cat="engineering"> Engineering</button><button data-lib-cat="thriller"> Thriller</button><button data-lib-cat="religion"> Religion</button><button data-lib-cat="law"> Law</button><button data-lib-cat="politics"> Politics</button><button data-lib-cat="economics"> Economics</button><button data-lib-cat="art"> Art & design</button><button data-lib-cat="nature"> Nature</button><button data-lib-cat="cooking"> Cooking</button><button data-lib-cat="sports"> Sports</button><button data-lib-cat="architecture"> Architecture</button>
+        </div>
+        <div class="library-filter-row"><div class="library-source-tabs"><button class="active" data-lib-source="all"> All books</button><button data-lib-source="free"> Free to read</button><button data-lib-source="borrow"> Borrow online</button></div><select id="libraryLanguage" aria-label="Filter book language"><option value="">All languages</option><option value="en">English</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="fa">Persian</option><option value="ar">Arabic</option><option value="bn">Bengali</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="fr">French</option><option value="es">Spanish</option><option value="de">German</option><option value="it">Italian</option><option value="ru">Russian</option><option value="zh">Chinese</option><option value="ja">Japanese</option></select></div>
+        <div class="library-status"><span id="libraryStatus"> Opening your worldwide shelves…</span><span id="libraryCount"></span></div>
+      </div>
+      <div class="library-results-wrap"><div class="library-results" id="libraryResults"><div class="library-empty"><span></span><b>Your library is opening…</b><small>Loading free starters, previews, borrowable editions and bookshop options.</small></div></div><button class="library-load-more" id="libraryLoadMore" hidden>Load more books ↓</button></div>
+      <details class="library-note"><summary>About sources & availability</summary><p>Google Books helps discover global editions, previews and purchase links · Open Library shows reading/borrowing availability · Project Gutenberg supplies free classic texts. Availability, prices, lending rights and copyright vary by country and title.</p></details>
+    </section>
+    <section class="view family-view" id="view-family">
+      <div class="view-heading family-heading"><div><div class="eyebrow">أفلاك · GROWING TOGETHER</div><h2>Family constellation.</h2><p>A shared view of goals, effort and check-ins — with personal space respected.</p></div><div class="date-chip"> FAMILY SPACE</div></div>
+      <div class="family-privacy-note"><span></span><div><b>Visible by choice. Never by surveillance.</b><small>Sharing is mutual, explicit and limited to what each person chooses.</small></div></div>
+      <div class="family-toolbar"><label class="family-profile-picker">Active profile<select id="familyActiveProfile"></select></label><div class="family-toolbar-actions"><button class="secondary-btn" id="addFamilyMemberBtn">＋ Add person</button><button class="secondary-btn" id="exportFamilyUpdateBtn">↗ Export shared update</button><button class="quiet-btn" id="importFamilyUpdateBtn">Import update</button><input id="familyImportFile" type="file" accept="application/json,.json" hidden></div></div>
+      <section class="family-panel family-consent-panel" aria-label="Mutual family privacy controls">
+        <div class="family-panel-head"><div><div class="card-kicker">TWO-SIDED PERMISSION</div><h3>Privacy & sharing controls</h3><p>Sharing starts only when both people independently switch it on. Either person can switch it off at any time.</p></div><span></span></div>
+        <div class="family-consent-pair-selects"><label>Person whose progress may be shared<select id="familyConsentParticipant"></select></label><label>Parent / family viewer<select id="familyConsentViewer"></select></label></div>
+        <div class="family-consent-grid">
+          <article class="family-consent-card"><div class="consent-card-top"><span></span><small>PERSON'S PERMISSION</small></div><b id="familyParticipantConsentStatus">Not approved</b><p id="familyParticipantConsentHelp">The person whose goals are being shared controls this switch.</p><button class="secondary-btn" id="familyParticipantConsentBtn" type="button">Switch to this profile</button></article>
+          <article class="family-consent-card"><div class="consent-card-top"><span></span><small>FAMILY VIEWER'S PERMISSION</small></div><b id="familyViewerConsentStatus">Not approved</b><p id="familyViewerConsentHelp">The parent or family viewer controls their own permission separately.</p><button class="secondary-btn" id="familyViewerConsentBtn" type="button">Switch to this profile</button></article>
+        </div>
+        <div class="family-consent-result" id="familyConsentResult" aria-live="polite">Both permissions are off. No goals or check-ins are shared.</div>
+        <details class="family-consent-footnote"><summary>How family sharing works</summary><p>Only goals individually marked for sharing and check-ins explicitly shared can appear. Turning either permission off immediately removes that person's shared items from this family view. This local prototype uses profile switching on one device; it is not a secure sign-in or proof of identity. Separate authenticated accounts are required for real remote consent.</p></details>
+      </section>
+      <div class="family-stat-grid" id="familyStats"></div>
+      <div class="family-section-head"><div><div class="card-kicker">YOUR CIRCLE</div><h3>People in this constellation</h3><p>Switch profiles on this device, or review the goals they chose to share.</p></div></div>
+      <div class="family-member-grid" id="familyMemberGrid"></div>
+      <div class="family-lower-grid">
+        <section class="family-panel"><div class="family-panel-head"><div><div class="card-kicker">A SMALL DAILY PAUSE</div><h3>Check in</h3><p>Record how the day went. Sharing is optional.</p></div><span></span></div>
+          <form id="familyCheckinForm" class="family-checkin-form">
+            <label>Who is checking in?<select id="familyCheckinProfile" name="profile"></select></label>
+            <div class="family-form-row"><label>Today felt<select name="mood"><option value="bright"> Bright</option><option value="steady" selected> Steady</option><option value="challenging"> Challenging</option><option value="restful"> Restful</option></select></label><label>Focused time (minutes)<input name="minutes" type="number" min="0" max="1440" step="5" placeholder="e.g. 45"></label></div>
+            <label>What did you work on?<textarea name="note" rows="3" maxlength="300" placeholder="A lesson, a project, reading, helping at home, practice…"></textarea></label>
+            <label class="family-share-toggle"><input type="checkbox" name="share"><span><b>Share this check-in with approved family viewers</b><small id="familyCheckinShareHelp">Both people must opt in first. Leave unticked for a private note.</small></span></label>
+            <button class="primary-btn" type="submit">Save check-in </button>
+          </form>
+        </section>
+        <section class="family-panel"><div class="family-panel-head"><div><div class="card-kicker">ONLY SHARED ACTIVITY</div><h3>Family activity</h3><p>Progress updates and check-ins people chose to share.</p></div><span></span></div><div id="familyActivityFeed" class="family-activity-feed"></div></section>
+      </div>
+      <details class="family-sync-note"><summary>Privacy across devices</summary><p>This editable standalone build stores profiles locally. Family updates move only when someone deliberately exports and imports a file. A downloaded or exported copy cannot be remotely recalled. Live sync, verified two-sided consent, account recovery and secure parent/learner permissions require a hosted backend with separate authenticated accounts.</p><p>For children, use age-appropriate guardian-managed accounts, explain what each shared item reveals, and let the learner pause sharing. No screen-time, app-usage, messages, location or device monitoring is collected.</p></details>
+    </section>
+    <section class="view ideas-view academy-view" id="view-ideas">
+      <div class="view-heading academy-heading"><div><div class="eyebrow">أفلاك · THE CREATOR'S FRONTIER</div><h2>Learn. Build. Play.</h2><p></p></div><div class="date-chip"> LEARN · BUILD · PLAY</div></div>
+      <div class="academy-tabs" role="tablist" aria-label="Academy spaces">
+        <button class="active" data-academy-tab="learn" role="tab" aria-selected="true"> Learn</button>
+        <button data-academy-tab="build" role="tab" aria-selected="false"> Build Lab</button>
+        <button data-academy-tab="idea" role="tab" aria-selected="false"> Idea Lab</button>
+        <button data-academy-tab="play" role="tab" aria-selected="false"> Mind Arena</button>
+        <button data-academy-tab="language" role="tab" aria-selected="false"> Language Lab</button>
+        <button data-academy-tab="sign" role="tab" aria-selected="false"> Sign Language</button>
+      </div>
+      <div class="academy-content">
+        <div class="academy-panel active" id="academyLearnPanel" data-academy-panel="learn" role="tabpanel">
+          <div class="academy-welcome">
+            <div><div class="card-kicker">YOUNG CREATORS · STUDENT LAB · CAREER LAUNCH</div><h3>Choose a path.</h3><p></p></div>
+            <div class="academy-orb"></div>
+          </div>
+          <div class="academy-lanes">
+            <article class="academy-lane"><div class="academy-lane-icon"></div><div><b>Young Creators</b><small>Stories, animations, simple games, logic and creative confidence.</small><a href="https://scratch.mit.edu/" target="_blank" rel="noopener">Explore Scratch ↗</a></div></article>
+            <article class="academy-lane"><div class="academy-lane-icon"></div><div><b>Student Builders</b><small>Computer science, web design, Python, maths and project-based practice.</small><a href="https://code.org/en-US/students" target="_blank" rel="noopener">Explore student courses ↗</a></div></article>
+            <article class="academy-lane"><div class="academy-lane-icon"></div><div><b>College & Career</b><small>Build a portfolio, learn software fundamentals and practice real projects.</small><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">Explore freeCodeCamp ↗</a></div></article>
+          </div>
+          <div class="academy-resource-grid">
+            <a class="academy-resource" href="https://www.khanacademy.org/computing" target="_blank" rel="noopener"><span></span><b>Khan Academy Computing</b><small>Python, JavaScript, web and computer science practice.</small><i>Open learning ↗</i></a>
+            <a class="academy-resource" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener"><span></span><b>MDN Web Learning</b><small>Structured HTML, CSS and JavaScript foundations.</small><i>Open learning ↗</i></a>
+            <a class="academy-resource" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener"><span></span><b>Python Tutorial</b><small>Official language tutorial for learners with basic programming familiarity.</small><i>Open learning ↗</i></a>
+          </div>
+          <div class="academy-next-step"><div><b>Build something</b><small>Open Build Lab and start with a webpage, quiz, mini-game or personal portfolio — right inside AFLĀK.</small></div><button class="primary-btn" data-go-academy="build">Build</button></div>
+          <details class="academy-safety-note"><summary>Privacy & learning safety</summary><p>This local version keeps drafts on this device. Younger learners should use external learning sites with a parent, guardian or teacher.</p></details>
+        </div>
+
+        <div class="academy-panel" id="academyBuildPanel" data-academy-panel="build" role="tabpanel">
+          <div class="panel-heading-row"><div><div class="card-kicker">YOUR FIRST WORKSHOP</div><h3>Build Lab <span class="live-dot"></span></h3><p>Create. Run. Improve.</p></div><span class="build-local-tag">LOCAL SANDBOX</span></div>
+          <div class="studio-layout">
+            <div class="studio-editor-card">
+              <div class="studio-toolbar"><label>Project <input id="studioProjectName" maxlength="60" value="My first creation" aria-label="Project name"></label><label>Starter <select id="studioTemplate"><option value="landing"> Cosmic landing page</option><option value="quiz"> Mini quiz</option><option value="clicker"> Star collector game</option><option value="portfolio"> Personal portfolio</option></select></label></div>
+              <div class="studio-editor-tabs"><button class="active" data-code-tab="html">HTML</button><button data-code-tab="css">CSS</button><button data-code-tab="js">JavaScript</button></div>
+              <div class="studio-code-wrap"><textarea id="studioHtml" spellcheck="false" aria-label="HTML editor" autocapitalize="off" autocomplete="off"></textarea><textarea id="studioCss" spellcheck="false" aria-label="CSS editor" autocapitalize="off" autocomplete="off" hidden></textarea><textarea id="studioJs" spellcheck="false" aria-label="JavaScript editor" autocapitalize="off" autocomplete="off" hidden></textarea></div>
+              <div class="studio-editor-actions"><button class="secondary-btn" id="studioSaveBtn">Save draft</button><button class="quiet-btn" id="studioMissionBtn">＋ Make a mission</button></div>
+            </div>
+            <div class="studio-preview-card"><div class="preview-head"><span><i></i> LIVE PREVIEW</span><button class="primary-btn" id="studioRunBtn">▶ Run</button></div><iframe id="studioPreview" title="Your project preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><div class="preview-actions"><button class="secondary-btn" id="studioDownloadBtn">↓ Download HTML</button><button class="quiet-btn" id="studioResetBtn">Reset template</button></div><small class="studio-preview-note">The preview runs in an isolated browser frame. Download your project to keep or share it yourself.</small></div>
+          </div>
+          <div class="studio-hint"><b> A simple build loop</b><span>1. Pick a starter → 2. Change one thing → 3. Run it → 4. Improve it → 5. Export your project.</span></div>
+          <details class="academy-safety-note"><summary>Build Lab limits</summary><p>This first studio builds standalone browser projects (HTML, CSS and JavaScript). Python, mobile apps, databases, hosting and team collaboration need additional runtimes or services; use the learning links above for those pathways.</p></details>
+        </div>
+
+        <div class="academy-panel" id="academyIdeaPanel" data-academy-panel="idea" role="tabpanel">
+          <div class="view-heading idea-panel-heading"><div><div class="eyebrow">CURIOSITY IS A SUPERPOWER</div><h2>The Idea Forge</h2><p>Shape one idea.</p></div><button class="secondary-btn" id="newIdeaBtn"> New spark</button></div>
+          <div class="ideas-content">
+            <div class="idea-prompt-stack">
+              <article class="idea-feature"><div><div class="card-kicker" id="ideaCategory">CREATIVE EXPERIMENT · 7 DAYS</div><h3 id="ideaTitle">What small invention would make an ordinary day feel extraordinary?</h3><p id="ideaDescription">Look for a repeated frustration in your daily life. Imagine three ways to remove it, then prototype the smallest one.</p><div class="idea-steps" id="ideaSteps"><div class="idea-step"><i>01</i> Notice one problem you keep accepting.</div><div class="idea-step"><i>02</i> Sketch three unusual solutions.</div><div class="idea-step"><i>03</i> Test one tiny version this week.</div></div></div><div class="idea-bottom"><small>IDEAS BECOME REAL THROUGH EXPERIMENTS</small><button class="primary-btn" id="ideaToMission">Make a goal</button></div></article>
+              <div class="inspiration-line"><b>THE DAILY SPARK</b><span id="inspirationText">“You do not need a perfect plan to begin. You need a next step small enough to take.”</span></div>
+            </div>
+            <aside class="idea-vault-panel"><div class="idea-vault-head"><div><div class="card-kicker">YOUR CREATIVE MEMORY</div><h3>My Idea Vault</h3><p>Catch the thought. Shape the experiment. Give it a future.</p></div><button class="primary-btn" id="captureIdeaBtn">＋ Save</button></div><div class="idea-vault-summary"><span> <b id="ideaVaultCount">0</b> sparks saved</span><span>SEED → TEST → BUILD</span></div><div class="idea-vault-list" id="ideaVaultList"><div class="idea-vault-empty"><b>Your next big idea can start small.</b><small>Save a thought before it disappears.</small></div></div><div class="idea-vault-foot"> Your ideas stay on this device. Turn any promising spark into a weekly mission.</div></aside>
+          </div>
+        </div>
+
+        <div class="academy-panel" id="academyPlayPanel" data-academy-panel="play" role="tabpanel">
+          <div class="panel-heading-row"><div><div class="card-kicker">PLAY WITH PURPOSE</div><h3>Mind Arena</h3><p>Quick challenges for focus, patterns and planning.</p></div><span class="build-local-tag">NO LEADERBOARD</span></div>
+          <div class="mind-game-grid">
+            <article class="mind-game-card"><div class="mind-game-head"><div><div class="card-kicker">NUMBER STRATEGY</div><h4>2048 · Merge the stars</h4><p>Combine matching numbers. Plan ahead and aim for 2048.</p></div><span></span></div><div class="game-score-row"><span>SCORE <b id="game2048Score">0</b></span><span>BEST <b id="game2048Best">0</b></span><button class="secondary-btn" id="game2048New">New game ↻</button></div><div class="game-2048-board" id="game2048Board" tabindex="0" aria-label="2048 board. Use arrow keys or swipe to move tiles."></div><small class="game-help">Use arrow keys or swipe. Each move shifts and merges matching tiles.</small></article>
+            <article class="mind-game-card knight-card"><div class="mind-game-head"><div><div class="card-kicker">CHESS · KNIGHT TRAINER</div><h4>Find the L-move</h4><p>Move the knight from <b>d4</b> to the glowing target <b>f5</b> in one legal move.</p></div><span></span></div><div class="knight-board-wrap"><div class="knight-board" id="knightBoard" aria-label="Chessboard knight movement puzzle"></div></div><div class="knight-feedback" id="knightFeedback" aria-live="polite">A knight moves two squares one way and one square sideways.</div><div class="knight-footer"><span>PUZZLES SOLVED · <b id="knightSolvedCount">0</b></span><button class="secondary-btn" id="knightReset">Reset puzzle ↻</button></div></article>
+          </div>
+          <div class="mind-game-grid mind-game-grid-extra">
+            <article class="mind-game-card ttt-card">
+              <div class="mind-game-head"><div><div class="card-kicker">TACTICAL DUEL</div><h4>Tic-Tac-Toe · Rift Grid</h4><p></p></div><span class="academy-orb-small glyph-board" aria-hidden="true"></span></div>
+              <div class="ttt-toolbar"><label>Play mode<select id="tttMode"><option value="ai">Against the companion</option><option value="two">Two players · same device</option></select></label><span id="tttScoreLine">YOU 0 · COMPANION 0 · DRAWS 0</span></div>
+              <div class="ttt-status" id="tttStatus" aria-live="polite">Your move · X starts</div>
+              <div class="ttt-board" id="tttBoard" role="group" aria-label="Tic-Tac-Toe board">
+                <button type="button" data-ttt-cell="0" aria-label="Top left"></button><button type="button" data-ttt-cell="1" aria-label="Top center"></button><button type="button" data-ttt-cell="2" aria-label="Top right"></button>
+                <button type="button" data-ttt-cell="3" aria-label="Middle left"></button><button type="button" data-ttt-cell="4" aria-label="Center"></button><button type="button" data-ttt-cell="5" aria-label="Middle right"></button>
+                <button type="button" data-ttt-cell="6" aria-label="Bottom left"></button><button type="button" data-ttt-cell="7" aria-label="Bottom center"></button><button type="button" data-ttt-cell="8" aria-label="Bottom right"></button>
+              </div>
+              <div class="ttt-footer"><small id="tttRoundMeta">ROUND 01 · FIRST TO THREE IS A RIFT MASTER</small><button class="secondary-btn" type="button" id="tttNewGame">New round</button></div>
+            </article>
+            <article class="mind-game-card reflex-card">
+              <div class="mind-game-head"><div><div class="card-kicker">REACTION EXPERIMENT</div><h4>Quasar Reflex</h4><p>Wait. Then tap.</p></div><span class="academy-orb-small glyph-quasar" aria-hidden="true"></span></div>
+              <div class="reflex-stage" id="reflexStage"><button type="button" id="reflexTarget" class="reflex-target" disabled><span class="reflex-core"></span><b id="reflexTargetLabel">Ready?</b></button></div>
+              <div class="reflex-stats"><span>LAST <b id="reflexLast">—</b></span><span>BEST <b id="reflexBest">—</b></span></div>
+              <p class="reflex-feedback" id="reflexFeedback" aria-live="polite">Start a round. Wait for the signal—don't jump early.</p>
+              <button class="primary-btn reflex-start" id="reflexStart" type="button">Start</button>
+            </article>
+          </div>
+          <div class="arena-purpose-note"> Play is optional. Your goals stay first.</div>
+        </div>
+        <div class="academy-panel language-panel" id="academyLanguagePanel" data-academy-panel="language" role="tabpanel">
+          <section class="language-hero">
+            <div class="language-hero-copy"><div class="card-kicker">AFLĀK · WORDS BECOME WORLDS</div><h3>Language Lab</h3><p>Learn through play.</p></div>
+            <div class="language-hero-stats"><div><b id="llXp">0</b><small>ORBIT XP</small></div><div><b id="llStreak">0</b><small>DAY STREAK</small></div><div><b id="llKnown">0</b><small>WORDS KNOWN</small></div></div>
+          </section>
+          <div class="language-controls">
+            <label>Learning language<select id="llLanguage">
+              <option value="es">Spanish · Español</option><option value="fr">French · Français</option><option value="hi">Hindi · हिन्दी</option><option value="te">Telugu · తెలుగు</option><option value="ur">Urdu · اردو</option><option value="ar">Arabic · العربية</option><option value="bn">Bengali · বাংলা</option><option value="ta">Tamil · தமிழ்</option><option value="ja">Japanese · 日本語</option><option value="fa">Persian · فارسی</option>
+            </select></label>
+            <label>Learning path<select id="llPath"><option value="all">All beginner phrases</option><option value="greetings">First contact</option><option value="everyday">Everyday life</option><option value="travel">Find your way</option><option value="kindness">Kind words</option></select></label>
+            <button type="button" class="secondary-btn" id="llMissionBtn">Add learning goal</button>
+          </div>
+          <div class="language-progress-line"><div><span id="llProgressLabel">YOUR FIRST ORBIT</span><b id="llProgressText">0 / 12 mastered</b></div><div class="language-progress-track"><i id="llProgressFill"></i></div></div>
+          <div class="language-stage-tabs" role="tablist" aria-label="Language practice modes">
+            <button type="button" class="active" data-ll-stage="cards" role="tab" aria-selected="true">Word cards</button>
+            <button type="button" data-ll-stage="rift" role="tab" aria-selected="false">Rift quiz</button>
+            <button type="button" data-ll-stage="forge" role="tab" aria-selected="false">Phrase forge</button>
+            <button type="button" data-ll-stage="voice" role="tab" aria-selected="false">Listen & speak</button>
+          </div>
+          <div class="language-stage active" data-ll-panel="cards" role="tabpanel">
+            <div class="ll-card-layout">
+              <div class="ll-learning-card" id="llLearningCard" data-no-translate>
+                <div class="ll-card-top"><span id="llCardCategory">FIRST CONTACT</span><span id="llCardIndex">01 / 12</span></div>
+                <div class="ll-card-main"><div class="ll-target-word" id="llTargetWord" lang="es">Hola</div><div class="ll-pronunciation" id="llPronunciation">OH-lah</div><div class="ll-card-meaning" id="llCardMeaning" hidden>Hello</div></div>
+                <div class="ll-card-actions"><button type="button" class="secondary-btn" id="llHearCard">Listen</button><button type="button" class="primary-btn" id="llRevealCard">Reveal meaning</button></div>
+              </div>
+              <aside class="ll-card-side"><div class="card-kicker">YOUR LEARNING LOOP</div><h4>See it. Say it. Keep it.</h4><p>Listen to the phrase, reveal its meaning, then mark it as known when it feels familiar.</p><div class="ll-side-actions"><button type="button" class="secondary-btn" id="llNotYet">Practise again</button><button type="button" class="primary-btn" id="llKnowCard">I know this</button></div><small id="llCardFeedback" aria-live="polite">Keep practising.</small></aside>
+            </div>
+          </div>
+          <div class="language-stage" data-ll-panel="rift" role="tabpanel" hidden>
+            <div class="ll-quiz-card"><div class="ll-quiz-meta"><span class="card-kicker">TRANSLATION RIFT</span><span id="llQuizCount">ROUND 01</span></div><div class="ll-quiz-prompt" id="llQuizPrompt" data-no-translate lang="es">¿Cómo estás?</div><p class="ll-quiz-help">Choose the meaning.</p><div class="ll-quiz-options" id="llQuizOptions"></div><div class="ll-quiz-feedback" id="llQuizFeedback" aria-live="polite">Choose a meaning to open the next rift.</div><button type="button" class="primary-btn" id="llNextQuiz" disabled>Next question</button></div>
+          </div>
+          <div class="language-stage" data-ll-panel="forge" role="tabpanel" hidden>
+            <div class="ll-forge-card"><div class="card-kicker">PHRASE FORGE</div><div class="ll-forge-target" id="llForgeTarget" data-no-translate lang="es">Buenos días</div><p>Arrange the words.</p><div class="ll-forge-answer" id="llForgeAnswer" aria-label="Your phrase"></div><div class="ll-forge-tiles" id="llForgeTiles"></div><div class="ll-forge-actions"><button type="button" class="quiet-btn" id="llForgeClear">Clear</button><button type="button" class="primary-btn" id="llForgeCheck">Check phrase</button></div><div class="ll-forge-feedback" id="llForgeFeedback" aria-live="polite"></div></div>
+          </div>
+          <div class="language-stage" data-ll-panel="voice" role="tabpanel" hidden>
+            <div class="ll-voice-card"><div class="ll-voice-orb" id="llVoiceOrb"><span></span></div><div class="card-kicker">SOUND LAB</div><div class="ll-voice-target" id="llVoiceTarget" data-no-translate lang="es">Gracias</div><div class="ll-voice-translation" id="llVoiceTranslation">Thank you</div><div class="ll-voice-controls"><button type="button" class="secondary-btn" id="llSpeakPhrase">Listen</button><button type="button" class="primary-btn" id="llMicPractice">Speak</button></div><div class="ll-voice-feedback" id="llVoiceFeedback" aria-live="polite">Listen. Then practise.</div></div>
+          </div>
+          <div class="language-footer"><div><b>Practice saved.</b><small>Saved on this device.</small></div><div class="language-footer-meta"><span><i></i> LOCAL PROGRESS</span><span id="llLessonsDone">0 LESSONS COMPLETED</span></div></div>
+        </div>
+
+        <div class="academy-panel" id="academySignPanel" data-academy-panel="sign" role="tabpanel">
+          <div class="sign-studio-hero"><div><div class="card-kicker">ACCESS · COMMUNICATION</div><h3>Sign Studio</h3><p>Learn ISL. Share a message. Navigate visually.</p></div><div class="sign-orbit" aria-hidden="true"></div></div>
+          <div class="sign-mode-tabs" role="tablist" aria-label="Sign Studio modes">
+            <button class="active" type="button" data-sign-mode="learn" role="tab" aria-selected="true">Learn ISL</button>
+            <button type="button" data-sign-mode="communicate" role="tab" aria-selected="false">Show a message</button>
+            <button type="button" data-sign-mode="navigate" role="tab" aria-selected="false">Navigate</button>
+          </div>
+          <section class="sign-mode-panel active" data-sign-panel="learn" role="tabpanel">
+            <div class="sign-learning-layout">
+              <div class="sign-learning-main">
+                <form class="sign-search-row" id="signSearchForm"><input id="signSearchInput" maxlength="80" placeholder="Find a sign…" aria-label="Search Indian Sign Language dictionary"><button class="primary-btn" type="submit">Search</button></form>
+                <div class="sign-featured-list" id="signFeaturedList">
+                  <button type="button" data-sign-video="yBQA3coUjH0" data-sign-title="Hello"><span class="glyph-quasar"></span><b>Hello</b></button>
+                  <button type="button" data-sign-video="L37McuHckSI" data-sign-title="Good morning"><span class="glyph-quasar"></span><b>Good morning</b></button>
+                  <button type="button" data-sign-video="wK8amEJAK1Y" data-sign-title="Thank you"><span class="glyph-quasar"></span><b>Thank you</b></button>
+                  <button type="button" data-sign-video="0iE1wBnQ7JY" data-sign-title="Help"><span class="glyph-quasar"></span><b>Help</b></button>
+                </div>
+                <div class="sign-search-results" id="signSearchResults" aria-live="polite"></div>
+              </div>
+              <div class="sign-player-card">
+                <div class="sign-player-title"><b id="signVideoTitle">Hello · Indian Sign Language</b><span id="signVideoSource">ISLRTC</span></div>
+                <div class="sign-video-frame"><iframe id="signVideoFrame" title="Indian Sign Language lesson video" src="https://www.youtube-nocookie.com/embed/yBQA3coUjH0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="sign-player-actions"><button type="button" class="secondary-btn" id="signPractisedBtn">Mark practised</button><span id="signPracticeCount">0 practised</span></div>
+              </div>
+            </div>
+            <p class="sign-credit">Videos: ISLRTC, RKMVERI and WinVinaya · played inside AFLĀK.</p>
+          </section>
+          <section class="sign-mode-panel" data-sign-panel="communicate" role="tabpanel" hidden>
+            <div class="communication-display" id="communicationDisplay" aria-live="polite">Choose a message to show.</div>
+            <div class="communication-grid">
+              <button type="button" data-comm-message="I need help."><span class="glyph-quasar"></span><b>I need help</b></button>
+              <button type="button" data-comm-message="Please wait."><span class="glyph-quasar"></span><b>Please wait</b></button>
+              <button type="button" data-comm-message="I need a break."><span class="glyph-quasar"></span><b>I need a break</b></button>
+              <button type="button" data-comm-message="I understand."><span class="glyph-quasar"></span><b>I understand</b></button>
+              <button type="button" data-comm-message="Please write it down."><span class="glyph-quasar"></span><b>Please write it down</b></button>
+              <button type="button" data-comm-message="Thank you."><span class="glyph-quasar"></span><b>Thank you</b></button>
+            </div>
+            <form class="communication-custom-form" id="communicationCustomForm"><label class="sr-only" for="communicationCustomInput">Write a message to show</label><input id="communicationCustomInput" maxlength="200" placeholder="Write a message…"><button type="submit" class="secondary-btn">Show</button></form>
+            <div class="communication-actions"><button type="button" class="secondary-btn" id="communicationSpeakBtn">Speak message</button><button type="button" class="quiet-btn" id="communicationClearBtn">Clear</button></div>
+          </section>
+          <section class="sign-mode-panel" data-sign-panel="navigate" role="tabpanel" hidden>
+            <div class="sign-navigation-grid">
+              <button type="button" data-sign-view="home"><span></span><b>Orbit</b></button>
+              <button type="button" data-sign-view="missions"><span></span><b>Goals</b></button>
+              <button type="button" data-sign-view="reading"><span></span><b>Reading</b></button>
+              <button type="button" data-sign-view="library"><span></span><b>Library</b></button>
+              <button type="button" data-sign-view="ideas"><span></span><b>Academy</b></button>
+              <button type="button" data-sign-view="self"><span></span><b>Evolution</b></button>
+            </div>
+            <div class="sign-camera-shortcut"><div><b>Camera shortcuts</b><small>Optional hand poses for quick navigation—not full ISL recognition.</small></div><button type="button" class="primary-btn" id="signOpenHandShortcuts">Start camera</button></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+<footer class="footer"><span>AFLĀK · أفلاك · YOUR MULTIVERSE</span><span id="footerStatus" title="Tap to export a backup">SAVED ON THIS DEVICE · TAP TO EXPORT</span></footer>
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <button class="active" data-view="home" type="button"><span></span><span>HOME</span></button>
+  <button data-view="missions" type="button"><span>◎</span><span>GOALS</span></button>
+  <button data-view="reading" type="button"><span>▤</span><span>READ</span></button>
+  <button data-view="library" type="button"><span></span><span>BOOKS</span></button>
+  <button id="mobileMoreButton" type="button" aria-controls="mobileMorePanel" aria-expanded="false"><span>⌘</span><span>MORE</span></button>
+</nav>
+<div class="mobile-more-panel" id="mobileMorePanel" aria-hidden="true">
+  <div class="mobile-more-head"><div><b>Explore AFLĀK</b><small>More spaces</small></div><button type="button" id="mobileMoreClose" aria-label="Close menu">×</button></div>
+  <div class="mobile-more-grid">
+    <button type="button" data-view="self"><span></span><b>Evolution</b><small>Present self → future self</small></button>
+    <button type="button" data-view="ideas"><span></span><b>Academy</b><small>Learn · build · create · play</small></button>
+    <button type="button" data-view="family"><span></span><b>Family</b><small>Shared goals and check-ins</small></button>
+    <button type="button" id="moreLanguageBtn"><span></span><b>Language & access</b><small>Language, voice and gestures</small></button>
+    <button type="button" id="moreSignStudioBtn"><span></span><b>Sign Studio</b><small>Learn · communicate · navigate</small></button>
+    <button type="button" id="moreGestureBtn"><span></span><b>Hand shortcuts</b><small>Optional camera navigation</small></button>
+    <button type="button" id="moreExportBackup"><span></span><b>Export backup</b><small>Keep a copy of your journey</small></button>
+  </div>
+</div>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div><div class="reader-overlay" id="bookReader" aria-hidden="true">
+  <header class="reader-topbar"><button class="reader-back" id="readerClose">← Library</button><div class="reader-title-wrap"><b id="readerTitle">AFLĀK READER</b><small id="readerAuthor">A story from the infinite library</small></div><div class="reader-tools"><button id="readerFontDown" aria-label="Decrease text size">A−</button><button id="readerFontUp" aria-label="Increase text size">A＋</button></div></header>
+  <main class="reader-main">
+    <section class="reader-opening-card" id="readerOpeningCard" hidden>
+      <div class="opening-cover-wrap" id="readerCoverArt"></div>
+      <div class="opening-copy"><div class="eyebrow">AFLĀK · YOUR NEXT WORLD</div><h2 id="readerCoverTitle">Open a new chapter.</h2><p id="readerCoverDescription">A book is a world waiting to be entered. Settle in, turn the page, and let the ideas travel with you.</p><div class="opening-access" id="readerAccessNote">DIGITAL EDITION · AVAILABILITY VARIES</div><div class="opening-actions"><button class="primary-btn" id="readerOpenBook" disabled>Preparing your book…</button><button class="secondary-btn" id="readerListenCover" hidden> Listen from start</button><button class="secondary-btn" id="readerFindAudioCover"> Find narrated audiobook</button><a class="opening-source" id="readerSourceLink" href="https://www.gutenberg.org/" target="_blank" rel="noopener">View original edition ↗</a></div><div class="reader-open-status" id="readerOpenStatus" aria-live="polite">Preparing this edition for the reader…</div></div>
+    </section>
+    <div class="reader-book-stage" id="bookStage" hidden>
+    <section class="book-page page-left"><div class="paper-head"><span>AFLĀK · LIBRARY OF WORLDS</span><span id="leftPageNo">—</span></div><div class="paper-copy" id="leftPageText"></div><div class="paper-foot"><span>أفلاك</span><span></span></div></section>
+    <section class="book-page page-right"><div class="paper-head"><span id="rightBookShort">A DIGITAL CLASSIC</span><span id="rightPageNo">—</span></div><div class="paper-copy" id="rightPageText"></div><div class="paper-foot"><span></span><span>AFLĀK</span></div></section>
+    <div class="turn-sheet" id="turnSheet"><div class="page-face turn-front"><div class="paper-head"><span>AFLĀK · LIBRARY OF WORLDS</span><span id="turnFrontNo"></span></div><div class="paper-copy" id="turnFrontText"></div><div class="paper-foot"><span>أفلاك</span><span></span></div></div><div class="page-face turn-back"><div class="paper-head"><span id="turnBackBook">A DIGITAL CLASSIC</span><span id="turnBackNo"></span></div><div class="paper-copy" id="turnBackText"></div><div class="paper-foot"><span></span><span>AFLĀK</span></div></div></div>
+  </div><iframe class="archive-bookreader" id="archiveBookFrame" title="Scanned book reader" hidden allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
+  <footer class="reader-bottom">
+    <div class="reader-audio-bar" id="readerAudioBar" hidden>
+      <div class="reader-audio-status"><b> LISTEN MODE</b><small id="readerAudioStatus">Ready when you are</small></div>
+      <div class="reader-audio-controls"><button class="reader-audio-btn play" id="readerListenBtn">▶ Listen</button><button class="reader-audio-btn" id="readerPauseBtn" disabled>Ⅱ Pause</button><button class="reader-audio-btn" id="readerStopBtn" disabled>■ Stop</button></div>
+      <label class="reader-audio-select">Voice<select id="readerVoiceSelect" aria-label="Narration voice"><option value="">System default</option></select></label>
+      <label class="reader-audio-select">Speed<select id="readerSpeedSelect" aria-label="Narration speed"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+    </div>
+    <div class="reader-paging-row"><button class="reader-nav-btn" id="readerPrev">← Previous</button><div class="reader-progress" id="readerProgress"><div class="reader-progress-label"><span id="readerPageLabel">Pages 1–2</span><span id="readerProgressLabel">0%</span></div><div class="reader-progress-track"><i id="readerProgressFill"></i></div></div><button class="reader-track-btn" id="readerTrack">＋ Add to my journey</button><button class="reader-nav-btn next" id="readerNext">Turn page →</button></div>
+  </footer>
+  <div class="reader-key-hint">← → TURN PAGE <span>·</span> ESC CLOSE</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="gesture-backdrop" id="gestureBackdrop" aria-hidden="true"><section class="gesture-dialog" role="dialog" aria-modal="true" aria-labelledby="gestureTitle"><button class="gesture-close" id="gestureClose" type="button" aria-label="Close">×</button><div class="eyebrow">OPTIONAL ACCESSIBILITY SHORTCUTS</div><h2 id="gestureTitle">Hand shortcuts</h2><p class="gesture-intro">Use a few simple hand poses to navigate AFLĀK. These shortcuts are not sign-language translation.</p><div class="gesture-video-wrap"><video id="gestureVideo" autoplay playsinline muted></video><div class="gesture-camera-placeholder" id="gesturePlaceholder">Camera is off<br><small>It starts only when you choose Start camera.</small></div></div><div class="gesture-status" id="gestureStatus" role="status">Camera off · no hand tracking running</div><div class="gesture-map"><div><span> Open palm</span><b>Home</b></div><div><span> Thumb up</span><b>Missions</b></div><div><span> Victory</span><b>Academy</b></div><div><span> Point up</span><b>Library</b></div></div><div class="gesture-actions"><button class="primary-btn" id="gestureStart">Start camera</button><button class="secondary-btn" id="gestureStop" disabled>Stop camera</button></div><details class="gesture-privacy"><summary>Camera & privacy details</summary><p>Camera permission is requested only after you press Start. Video frames are processed in your browser by the gesture model and are not sent to AFLĀK's server. Gesture model files load from Google's MediaPipe CDN. Use touch, keyboard or text commands at any time.</p></details></section></div>
+<script src="assets/js/localization.js"></script>
+<script src="assets/js/gesture-controls.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/academy-logic.js?v=11.14.0"></script>
+<script src="assets/js/academy-experience.js?v=11.14.0"></script>
+<script src="assets/js/companion-3d.js?v=11.14.0"></script>
+<script src="assets/js/voice-conversation.js?v=11.14.0"></script>
+<script src="assets/js/glyph-to-svg.js?v=11.14.0"></script>
+<script src="assets/js/sign-studio.js?v=11.14.0"></script>
+</body>
+</html>

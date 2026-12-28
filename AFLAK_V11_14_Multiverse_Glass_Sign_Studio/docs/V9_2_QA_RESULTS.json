@@ -1,0 +1,285 @@
+{
+  "viewportCount": 12,
+  "viewportResults": [
+    {
+      "name": "phone320",
+      "w": 320,
+      "h": 640,
+      "docW": 320,
+      "bodyW": 320,
+      "stageCenter": [
+        160,
+        320
+      ],
+      "portalCenter": [
+        160.0000123977661,
+        319.99219512939453
+      ],
+      "caption": [
+        9.6015625,
+        527.59375,
+        300.796875,
+        24.40625
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "phone360",
+      "w": 360,
+      "h": 800,
+      "docW": 360,
+      "bodyW": 360,
+      "stageCenter": [
+        180,
+        400
+      ],
+      "portalCenter": [
+        179.99218368530273,
+        400.0000305175781
+      ],
+      "caption": [
+        10.8046875,
+        687.59375,
+        338.390625,
+        24.40625
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "phone375",
+      "w": 375,
+      "h": 812,
+      "docW": 375,
+      "bodyW": 375,
+      "stageCenter": [
+        187.5,
+        406
+      ],
+      "portalCenter": [
+        187.50000667572021,
+        405.9921875
+      ],
+      "caption": [
+        15,
+        692.203125,
+        345,
+        25.796875
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "phone390",
+      "w": 390,
+      "h": 844,
+      "docW": 390,
+      "bodyW": 390,
+      "stageCenter": [
+        195,
+        422
+      ],
+      "portalCenter": [
+        194.99218845367432,
+        421.99220275878906
+      ],
+      "caption": [
+        15.6015625,
+        724.203125,
+        358.796875,
+        25.796875
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "phone412",
+      "w": 412,
+      "h": 915,
+      "docW": 412,
+      "bodyW": 412,
+      "stageCenter": [
+        206,
+        457.5
+      ],
+      "portalCenter": [
+        206.00000476837158,
+        457.5
+      ],
+      "caption": [
+        16.484375,
+        795.203125,
+        379.03125,
+        25.796875
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "phone430",
+      "w": 430,
+      "h": 932,
+      "docW": 430,
+      "bodyW": 430,
+      "stageCenter": [
+        215,
+        466
+      ],
+      "portalCenter": [
+        214.99217987060547,
+        465.99998474121094
+      ],
+      "caption": [
+        17.203125,
+        812.203125,
+        395.59375,
+        25.796875
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "land667",
+      "w": 667,
+      "h": 375,
+      "docW": 667,
+      "bodyW": 667,
+      "stageCenter": [
+        333.5,
+        187.5
+      ],
+      "portalCenter": [
+        333.49220275878906,
+        187.4999885559082
+      ],
+      "caption": [
+        100.0546875,
+        317.484375,
+        466.890625,
+        53.515625
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "land844",
+      "w": 844,
+      "h": 390,
+      "docW": 844,
+      "bodyW": 844,
+      "stageCenter": [
+        422,
+        195
+      ],
+      "portalCenter": [
+        422,
+        194.99219226837158
+      ],
+      "caption": [
+        162,
+        332.484375,
+        520,
+        53.515625
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "tablet1024",
+      "w": 1024,
+      "h": 768,
+      "docW": 1024,
+      "bodyW": 1024,
+      "stageCenter": [
+        512,
+        384
+      ],
+      "portalCenter": [
+        512.0000152587891,
+        384.0000228881836
+      ],
+      "caption": [
+        202,
+        611.625,
+        620,
+        117.984375
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "laptop1280",
+      "w": 1280,
+      "h": 800,
+      "docW": 1280,
+      "bodyW": 1280,
+      "stageCenter": [
+        640,
+        400
+      ],
+      "portalCenter": [
+        639.9922027587891,
+        399.99998474121094
+      ],
+      "caption": [
+        330,
+        656,
+        620,
+        124.296875
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "desktop1440",
+      "w": 1440,
+      "h": 900,
+      "docW": 1440,
+      "bodyW": 1440,
+      "stageCenter": [
+        720,
+        450
+      ],
+      "portalCenter": [
+        719.9999694824219,
+        450.0000305175781
+      ],
+      "caption": [
+        410,
+        725,
+        620,
+        127.625
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    },
+    {
+      "name": "desktop1920",
+      "w": 1920,
+      "h": 1080,
+      "docW": 1920,
+      "bodyW": 1920,
+      "stageCenter": [
+        960,
+        540
+      ],
+      "portalCenter": [
+        960,
+        539.9999694824219
+      ],
+      "caption": [
+        650,
+        815,
+        620,
+        127.6875
+      ],
+      "captionInBounds": true,
+      "pointer": "none"
+    }
+  ],
+  "clickThrough": true,
+  "speakingState": true,
+  "rtl": true,
+  "errors": []
+}

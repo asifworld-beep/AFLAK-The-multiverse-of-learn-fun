@@ -1,0 +1,161 @@
+/* AFLĀK V11.14 — shared cross-platform liquid-glass control system */
+:root{
+  --glass-bg:rgba(20,29,59,.42);
+  --glass-bg-strong:rgba(15,24,52,.68);
+  --glass-line:rgba(202,224,255,.22);
+  --glass-line-hi:rgba(219,237,255,.38);
+  --glass-sheen:rgba(255,255,255,.12);
+  --glass-shadow:0 8px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(136,174,255,.08);
+  --glass-focus:rgba(119,221,255,.9);
+}
+/* Native-feeling, restrained glass surfaces: one visual language for every control. */
+button,.nav button,.bottom-nav button,.mobile-more-grid button,.academy-tabs button,
+.academy-stage-tabs button,.language-stage-tabs button,.mission-switcher button,
+.filter-row button,.calendar-month-nav button,.studio-editor-tabs button,
+.library-source-tabs button,.library-category-rail button,.reader-tools button,
+.reader-nav-btn,.reader-track-btn,.reader-audio-btn,.ll-quiz-options button,
+.ll-forge-tiles button,.ttt-board button,.reflex-target,.sign-mode-tabs button,
+.sign-featured-list button,.sign-search-results button,.communication-grid button,
+.sign-navigation-grid button{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease,filter .2s ease;
+}
+.primary-btn,.secondary-btn,.quiet-btn,.icon-btn,
+.nav button,.bottom-nav button,.mobile-more-grid button,
+.academy-tabs button,.language-stage-tabs button,.mission-switcher button,
+.filter-row button,.calendar-month-nav button,.studio-editor-tabs button,
+.library-source-tabs button,.library-category-rail button,.reader-tools button,
+.reader-nav-btn,.reader-track-btn,.reader-audio-btn,.ll-quiz-options button,
+.ll-forge-tiles button,.ttt-board button,.reflex-target,.sign-mode-tabs button,
+.sign-featured-list button,.sign-search-results button,.communication-grid button,
+.sign-navigation-grid button{
+  position:relative;
+  isolation:isolate;
+  border:1px solid var(--glass-line);
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(160,193,255,.035) 45%,rgba(113,121,218,.10)),var(--glass-bg);
+  color:var(--text);
+  -webkit-backdrop-filter:blur(18px) saturate(155%);
+  backdrop-filter:blur(18px) saturate(155%);
+  box-shadow:var(--glass-shadow);
+  text-shadow:0 1px 10px rgba(0,0,0,.22);
+}
+.primary-btn{
+  border-color:rgba(130,222,255,.42);
+  background:linear-gradient(125deg,rgba(72,190,233,.26),rgba(151,126,235,.23) 58%,rgba(96,109,191,.18)),rgba(17,31,65,.48);
+  box-shadow:0 8px 26px rgba(39,126,192,.14),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(150,170,255,.12);
+  color:#f7fbff;
+}
+.secondary-btn{
+  border-color:rgba(184,207,255,.24);
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(149,173,255,.035)),rgba(16,25,53,.43);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 18px rgba(0,0,0,.14);
+}
+.quiet-btn{background:rgba(17,27,55,.22);border-color:rgba(176,201,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.icon-btn{width:42px;height:42px;min-width:42px;border-radius:50%;display:inline-grid;place-items:center;padding:0;background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.2),rgba(171,190,255,.04) 52%),rgba(13,22,49,.5);border-color:rgba(204,225,255,.25)}
+.nav{border-color:rgba(204,225,255,.15);background:rgba(10,17,39,.42);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 28px rgba(0,0,0,.14)}
+.nav button,.bottom-nav button{border-color:transparent;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav button.active,.bottom-nav button.active{border-color:rgba(167,220,255,.25);background:linear-gradient(130deg,rgba(95,210,255,.18),rgba(177,143,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.19),0 4px 16px rgba(75,157,231,.12)}
+.academy-tabs button,.language-stage-tabs button,.mission-switcher button,.filter-row button,.studio-editor-tabs button,.library-source-tabs button,.library-category-rail button,.sign-mode-tabs button{background:rgba(16,27,57,.34);border-color:rgba(194,216,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.11)}
+.academy-tabs button.active,.language-stage-tabs button.active,.mission-switcher button.active,.filter-row button.active,.studio-editor-tabs button.active,.library-source-tabs button.active,.library-category-rail button.active,.sign-mode-tabs button.active{background:linear-gradient(130deg,rgba(93,204,247,.21),rgba(167,136,246,.20)),rgba(20,31,64,.55);border-color:rgba(143,222,255,.43);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 20px rgba(77,152,224,.13);color:#fff}
+.glass-card,.self-panel,.mission-row,.academy-lane,.academy-resource,.mind-game-card,.ll-learning-card,.ll-quiz-card,.ll-forge-card,.ll-voice-card,.sign-player-card,.sign-studio-hero,.language-hero,.idea-feature,.idea-vault-panel,.studio-editor-card,.studio-preview-card,.calendar-agenda,.resolution-northstar{
+  background-color:rgba(13,22,49,.40);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+  border-color:rgba(196,218,255,.17);
+  box-shadow:0 14px 34px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.09);
+}
+input,select,textarea{background:rgba(9,17,39,.56)!important;border-color:rgba(195,218,255,.22)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.06)!important;color:var(--text)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--glass-focus);outline-offset:3px;box-shadow:0 0 0 4px rgba(103,202,255,.15)}
+button:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.45);transform:none!important}
+@media(hover:hover) and (pointer:fine){
+ .primary-btn:not(:disabled):hover,.secondary-btn:not(:disabled):hover,.quiet-btn:not(:disabled):hover,.icon-btn:not(:disabled):hover,.mobile-more-grid button:not(:disabled):hover,.calendar-month-nav button:not(:disabled):hover,.sign-mode-tabs button:not(:disabled):hover,.sign-featured-list button:not(:disabled):hover,.communication-grid button:not(:disabled):hover,.sign-navigation-grid button:not(:disabled):hover{transform:translateY(-1.5px);border-color:var(--glass-line-hi);filter:brightness(1.08);box-shadow:0 10px 28px rgba(38,91,151,.20),inset 0 1px 0 rgba(255,255,255,.24)}
+ .nav button:not(.active):hover,.academy-tabs button:not(.active):hover,.language-stage-tabs button:not(.active):hover,.mission-switcher button:not(.active):hover,.filter-row button:not(.active):hover{background:rgba(178,205,255,.10);border-color:rgba(194,222,255,.25);color:#fff}
+}
+button:not(:disabled):active{transform:scale(.975);filter:brightness(1.12)}
+/* Reduce explanatory density while preserving labels and help where needed. */
+.view-heading>div>p{max-width:54ch;line-height:1.45;font-size:10px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.academy-heading p,.academy-welcome p{display:none}
+.academy-lane small,.academy-resource small{display:none}
+.academy-lane a,.academy-resource i{margin-top:3px}
+.language-hero-copy p{display:none}
+.sign-studio-hero p{display:none}
+.language-footer small{display:none}
+@media(max-width:760px){
+ .icon-btn{width:44px;height:44px;min-width:44px}
+ .primary-btn,.secondary-btn,.quiet-btn{min-height:42px}
+ .nav{box-shadow:none}
+ .bottom-nav{background:rgba(9,15,34,.68);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border-top:1px solid rgba(202,224,255,.19)}
+}
+@media(prefers-reduced-motion:reduce){button,.nav button,.bottom-nav button,.mobile-more-grid button{transition:none!important;scroll-behavior:auto!important}button:not(:disabled):active{transform:none}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ .primary-btn,.secondary-btn,.quiet-btn,.icon-btn,.academy-tabs button,.language-stage-tabs button,.mission-switcher button,.filter-row button,.sign-mode-tabs button{background-color:rgba(14,23,50,.92)}
+}
+
+/* Sign Studio — compact, accessible in-app learning and communication */
+.sign-mode-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}
+.sign-mode-tabs button{border-radius:999px;padding:9px 15px;font-size:11px;min-height:40px}
+.sign-mode-panel{display:none;min-height:0}
+.sign-mode-panel.active{display:block}
+.sign-learning-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.88fr);gap:12px;align-items:start}
+.sign-learning-main,.sign-player-card{min-width:0;border:1px solid rgba(194,218,255,.17);border-radius:18px;padding:12px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(132,155,255,.025)),rgba(9,17,40,.38);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 28px rgba(0,0,0,.12)}
+.sign-search-row{display:flex;gap:8px;margin-bottom:10px}
+.sign-search-row input{min-width:0;flex:1;padding:10px 12px;border-radius:12px}
+.sign-search-row button{flex:0 0 auto;padding:9px 16px}
+.sign-featured-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sign-featured-list button{display:flex;align-items:center;gap:9px;text-align:left;border-radius:13px;padding:10px;min-height:48px}
+.sign-featured-list .glyph-quasar{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;background:rgba(104,197,245,.12);color:#a9eaff}
+.sign-featured-list b{font-size:11px;font-weight:650}
+.sign-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px;max-height:180px;overflow:auto;color:var(--muted);font-size:11px}
+.sign-search-results button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;border-radius:12px;padding:9px;min-width:0}
+.sign-search-results button b{font-size:11px;color:var(--text)}
+.sign-search-results button small{font-size:9px;color:var(--muted)}
+.sign-player-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.sign-player-title b{font-size:11px}
+.sign-player-title span{font-size:8px;letter-spacing:.12em;color:#a9def7;text-transform:uppercase}
+.sign-video-frame{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:13px;background:#050813;border:1px solid rgba(197,220,255,.16)}
+.sign-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sign-player-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}
+.sign-player-actions button{font-size:10px;padding:8px 11px}
+.sign-player-actions span{font-size:9px;color:var(--muted)}
+.sign-credit{font-size:8px;color:var(--muted);margin:8px 2px 0;line-height:1.4}
+.communication-display{display:flex;align-items:center;justify-content:center;text-align:center;min-height:108px;padding:18px;border-radius:18px;border:1px solid rgba(146,213,255,.25);background:radial-gradient(ellipse at 50% 0%,rgba(121,192,255,.18),transparent 70%),rgba(10,18,42,.52);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.17);font-size:clamp(18px,3vw,27px);font-weight:650;letter-spacing:-.025em;color:#f3f7ff;margin-bottom:10px}
+.communication-display.is-active{border-color:rgba(121,224,255,.48);text-shadow:0 0 22px rgba(102,202,255,.30)}
+.communication-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.communication-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:82px;padding:11px;border-radius:15px}
+.communication-grid button span{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;color:#b8eaff;background:rgba(100,183,239,.13);font-size:15px}
+.communication-grid button b{font-size:10px;text-align:center}
+.communication-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.communication-actions button{padding:9px 14px;font-size:10px}
+.sign-navigation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sign-navigation-grid button{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;min-height:56px;text-align:left}
+.sign-navigation-grid button span{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(112,191,240,.13);color:#b1e7ff;font-size:15px}
+.sign-navigation-grid button b{font-size:11px}
+.sign-camera-shortcut{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;padding:13px;border-radius:15px;border:1px solid rgba(194,218,255,.17);background:rgba(11,19,43,.42)}
+.sign-camera-shortcut b{display:block;font-size:11px}
+.sign-camera-shortcut small{display:block;font-size:9px;color:var(--muted);margin-top:4px;max-width:430px;line-height:1.4}
+.sign-camera-shortcut button{flex:0 0 auto}
+@media(max-width:900px){.sign-learning-layout{grid-template-columns:1fr}.sign-search-results{max-height:150px}}
+@media(max-width:560px){.sign-featured-list,.sign-search-results{grid-template-columns:repeat(2,minmax(0,1fr))}.communication-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sign-navigation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sign-camera-shortcut{align-items:flex-start;flex-direction:column}.sign-camera-shortcut button{width:100%}}
+@media(max-width:360px){.sign-featured-list{grid-template-columns:1fr}.sign-mode-tabs button{flex:1 1 auto;padding-inline:9px;font-size:10px}}
+/* Universal finishing pass: even less-common utility buttons receive the same glass edge. */
+button{ -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%); }
+
+/* Keep panels airy: titles carry the meaning; supporting copy stays optional and compact. */
+.mind-game-head p,.academy-next-step small{display:none}
+.academy-welcome{padding:12px 15px}
+.language-footer{padding-top:6px}
+@media(max-width:760px){.view-heading>div>p{font-size:9px}.academy-heading{gap:8px}.sign-studio-hero{padding:12px}}
+#aflak-voice-control{
+  border:1px solid rgba(205,229,255,.30)!important;
+  background:linear-gradient(125deg,rgba(94,205,247,.22),rgba(164,134,246,.20) 58%,rgba(15,25,56,.54))!important;
+  -webkit-backdrop-filter:blur(24px) saturate(175%)!important;
+  backdrop-filter:blur(24px) saturate(175%)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.24),0 0 24px rgba(98,174,255,.13)!important;
+}
+#aflak-voice-control:hover{border-color:rgba(220,241,255,.58)!important;box-shadow:0 14px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.30),0 0 32px rgba(98,174,255,.22)!important}
+
+.communication-custom-form{display:flex;gap:8px;margin-top:10px}
+.communication-custom-form input{flex:1;min-width:0;border-radius:12px;padding:10px 12px}
+.communication-custom-form button{padding:9px 15px}
+.mobile-more-grid small,.mobile-more-head small{display:none}

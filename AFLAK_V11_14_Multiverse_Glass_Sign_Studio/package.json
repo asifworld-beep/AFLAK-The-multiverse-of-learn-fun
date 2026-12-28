@@ -1,0 +1,14 @@
+{
+  "name": "aflak-multiverse",
+  "version": "11.14.0",
+  "private": true,
+  "description": "AFL\u0100K V11.14 \u2014 multiverse liquid-glass UI, in-platform learning and accessible Sign Studio",
+  "scripts": {
+    "start": "node server-v11.js",
+    "voice:tts": "python3 voice-service/tts_server.py",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
